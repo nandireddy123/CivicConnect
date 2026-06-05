@@ -6,6 +6,13 @@ from fastapi.templating import Jinja2Templates
 from fastapi.responses import RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
 import mysql.connector
+db_config = {
+    "host": "mysql-29f74f11-nandireddy524-2f05.i.aivencloud.com",
+    "port": 14320,
+    "user": "avnadmin",
+    "password": "PASTE_YOUR_AIVEN_PASSWORD_HERE",
+    "database": "defaultdb"
+}
 
 app = FastAPI()
 app.add_middleware(
@@ -41,12 +48,7 @@ def register(
     role: str = Form(...)
 ):
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root@123",
-        database="civicconnect"
-    )
+    conn = mysql.connector.connect(**db_config)
 
     cursor = conn.cursor()
 
@@ -83,12 +85,7 @@ def login(
     password: str = Form(...)
 ):
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root@123",
-        database="civicconnect"
-    )
+    conn = mysql.connector.connect(**db_config)
 
     cursor = conn.cursor()
 
@@ -111,12 +108,7 @@ def login(
         # Admin Login
         if user[4] == "Admin":
 
-            conn = mysql.connector.connect(
-                host="localhost",
-                user="root",
-                password="root@123",
-                database="civicconnect"
-            )
+            conn = mysql.connector.connect(**db_config)
 
             cursor = conn.cursor()
 
@@ -138,12 +130,7 @@ def login(
 
         # Citizen Login Dashboard Statistics
 
-        conn = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="root@123",
-            database="civicconnect"
-        )
+        conn = mysql.connector.connect(**db_config)
 
         cursor = conn.cursor()
 
@@ -197,12 +184,7 @@ def add_complaint(
     complaint_image: UploadFile = File(...)
 ):
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root@123",
-        database="civicconnect"
-    )
+    conn = mysql.connector.connect(**db_config)
 
     cursor = conn.cursor()
 
@@ -257,12 +239,7 @@ def view_complaints(
     search: str = ""
 ):
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root@123",
-        database="civicconnect"
-    )
+    conn = mysql.connector.connect(**db_config)
 
     cursor = conn.cursor()
 
@@ -331,13 +308,7 @@ def view_complaints(
 @app.get("/admin")
 def admin_panel(request: Request):
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root@123",
-        database="civicconnect"
-    )
-
+    conn = mysql.connector.connect(**db_config)
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM complaints")
@@ -375,12 +346,7 @@ def resolve_complaint(
             buffer
         )
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root@123",
-        database="civicconnect"
-    )
+    conn = mysql.connector.connect(**db_config)
 
     cursor = conn.cursor()
 
