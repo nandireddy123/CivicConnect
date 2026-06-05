@@ -10,7 +10,7 @@ db_config = {
     "host": "mysql-29f74f11-nandireddy524-2f05.i.aivencloud.com",
     "port": 14320,
     "user": "avnadmin",
-    "password": "PASTE_YOUR_AIVEN_PASSWORD_HERE",
+    "password": "AVNS_kEX-Ev8JzAPyAjPDWE_",
     "database": "defaultdb"
 }
 
