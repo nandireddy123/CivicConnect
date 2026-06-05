@@ -6,11 +6,13 @@ from fastapi.templating import Jinja2Templates
 from fastapi.responses import RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
 import mysql.connector
+import os
+
 db_config = {
     "host": "mysql-29f74f11-nandireddy524-2f05.i.aivencloud.com",
     "port": 14320,
     "user": "avnadmin",
-    "password": "AVNS_kEX-Ev8JzAPyAjPDWE_",
+    "password": os.getenv("DB_PASSWORD"),
     "database": "defaultdb"
 }
 
